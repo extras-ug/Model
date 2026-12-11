@@ -1,0 +1,6 @@
+{
+  "name": "Elijah",
+  "description": "Minimal login portal featuring the Elijah emblem and Google sign-in.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

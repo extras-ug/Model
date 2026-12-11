@@ -1,0 +1,194 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "elijahId": { "type": "string", "maxLength": 32, "pattern": "^[A-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 320 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "handle": { "type": "string", "maxLength": 64 },
+        "bio": { "type": "string", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "elijahId", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "PublicAccountHandle": {
+      "title": "PublicAccountHandle",
+      "description": "Non-PII directory record mapping an Elijah P2P ID to a user UID and display name.",
+      "type": "object",
+      "properties": {
+        "elijahId": { "type": "string", "maxLength": 32, "pattern": "^[A-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["elijahId", "uid", "displayName", "createdAt"]
+    },
+    "WalletAccount": {
+      "title": "WalletAccount",
+      "description": "Cloud Banking balance and currency account for a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "elijahId": { "type": "string", "maxLength": 32, "pattern": "^[A-Z0-9_\\-]+$" },
+        "balance": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD"] },
+        "lastTransferId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "elijahId", "balance", "currency", "updatedAt"]
+    },
+    "TransferRecord": {
+      "title": "TransferRecord",
+      "description": "Immutable P2P ID transfer ledger entry between two Elijah accounts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "senderElijahId": { "type": "string", "maxLength": 32 },
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "recipientElijahId": { "type": "string", "maxLength": 32 },
+        "recipientName": { "type": "string", "maxLength": 120 },
+        "participants": { "type": "array" },
+        "amount": { "type": "number" },
+        "note": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "senderUid", "senderElijahId", "recipientUid",
+        "recipientElijahId", "recipientName", "participants", "amount", "note", "createdAt"
+      ]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Creator follow relationship.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "followerUid": { "type": "string", "maxLength": 128 },
+        "targetUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "followerUid", "targetUid", "createdAt"]
+    },
+    "Reel": {
+      "title": "Reel",
+      "description": "Published vertical reel item in the Elijah Home feed.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorHandle": { "type": "string", "maxLength": 64 },
+        "authorPhoto": { "type": "string", "maxLength": 512 },
+        "title": { "type": "string", "maxLength": 140 },
+        "caption": { "type": "string", "maxLength": 500 },
+        "hashtags": { "type": "string", "maxLength": 160 },
+        "audioTrack": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "enum": ["Creative", "Banking", "Chemistry", "Tech Lab", "Lifestyle"] },
+        "accentPalette": { "type": "string", "enum": ["cyan-rose", "emerald-teal", "amber-violet", "indigo-sky"] },
+        "mediaUrl": { "type": "string", "maxLength": 512 },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "likesCount": { "type": "number" },
+        "commentsCount": { "type": "number" },
+        "bookmarksCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "authorUid", "authorName", "title", "caption",
+        "category", "accentPalette", "visibility", "likesCount", "commentsCount", "sharesCount", "createdAt"
+      ]
+    },
+    "ReelMarker": {
+      "title": "ReelMarker",
+      "description": "Per-user like or bookmark marker on a reel.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "reelId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "reelId", "createdAt"]
+    },
+    "ReelComment": {
+      "title": "ReelComment",
+      "description": "Comment posted on a reel.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "reelId": { "type": "string", "maxLength": 128 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorPhoto": { "type": "string", "maxLength": 512 },
+        "text": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reelId", "authorUid", "authorName", "text", "createdAt"]
+    },
+    "LabWorkspace": {
+      "title": "LabWorkspace",
+      "description": "Saved workspace from Creative Studio or Chemistry & Tech Lab.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["creative-studio", "chemistry-lab", "tech-lab"] },
+        "title": { "type": "string", "maxLength": 120 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "details": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "type", "title", "summary", "details", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account records keyed by UID."
+    },
+    "/directory/{elijahId}": {
+      "schema": { "$ref": "#/entities/PublicAccountHandle" },
+      "description": "Public Elijah P2P ID directory without PII."
+    },
+    "/wallets/{userId}": {
+      "schema": { "$ref": "#/entities/WalletAccount" },
+      "description": "Cloud banking wallet account keyed by UID."
+    },
+    "/transfers/{transferId}": {
+      "schema": { "$ref": "#/entities/TransferRecord" },
+      "description": "Immutable P2P transfer ledger."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "User creator follow relationships."
+    },
+    "/reels/{reelId}": {
+      "schema": { "$ref": "#/entities/Reel" },
+      "description": "Reels published across Elijah."
+    },
+    "/reels/{reelId}/likes/{likeUserId}": {
+      "schema": { "$ref": "#/entities/ReelMarker" },
+      "description": "Per-user like markers on a reel."
+    },
+    "/reels/{reelId}/bookmarks/{bookmarkUserId}": {
+      "schema": { "$ref": "#/entities/ReelMarker" },
+      "description": "Per-user bookmark markers on a reel."
+    },
+    "/reels/{reelId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ReelComment" },
+      "description": "Comments on a reel."
+    },
+    "/labWorkspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/LabWorkspace" },
+      "description": "Saved Creative Studio and Chemistry & Tech Lab workspaces."
+    }
+  }
+}
